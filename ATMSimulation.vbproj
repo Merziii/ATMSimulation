@@ -84,10 +84,10 @@
     <Compile Include="frmAdmin.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmBalance.Designer.vb">
+    <Compile Include="FormUser\frmBalance.Designer.vb">
       <DependentUpon>frmBalance.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmBalance.vb">
+    <Compile Include="FormUser\frmBalance.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmCreateAcc.Designer.vb">
@@ -96,10 +96,10 @@
     <Compile Include="frmCreateAcc.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmDeposit.Designer.vb">
+    <Compile Include="FormUser\frmDeposit.Designer.vb">
       <DependentUpon>frmDeposit.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmDeposit.vb">
+    <Compile Include="FormUser\frmDeposit.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmLogin.vb">
@@ -115,22 +115,22 @@
     <Compile Include="frmTransactionLogs.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmTransfer.Designer.vb">
+    <Compile Include="FormUser\frmTransfer.Designer.vb">
       <DependentUpon>frmTransfer.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmTransfer.vb">
+    <Compile Include="FormUser\frmTransfer.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmUser.Designer.vb">
+    <Compile Include="FormUser\frmUser.Designer.vb">
       <DependentUpon>frmUser.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmUser.vb">
+    <Compile Include="FormUser\frmUser.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmWithdraw.Designer.vb">
+    <Compile Include="FormUser\frmWithdraw.Designer.vb">
       <DependentUpon>frmWithdraw.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmWithdraw.vb">
+    <Compile Include="FormUser\frmWithdraw.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
@@ -149,10 +149,10 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="frmUserLogs.Designer.vb">
+    <Compile Include="FormUser\frmUserLogs.Designer.vb">
       <DependentUpon>frmUserLogs.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmUserLogs.vb">
+    <Compile Include="FormUser\frmUserLogs.vb">
       <SubType>Form</SubType>
     </Compile>
   </ItemGroup>
@@ -160,13 +160,13 @@
     <EmbeddedResource Include="frmAdmin.resx">
       <DependentUpon>frmAdmin.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmBalance.resx">
+    <EmbeddedResource Include="FormUser\frmBalance.resx">
       <DependentUpon>frmBalance.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmCreateAcc.resx">
       <DependentUpon>frmCreateAcc.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmDeposit.resx">
+    <EmbeddedResource Include="FormUser\frmDeposit.resx">
       <DependentUpon>frmDeposit.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmLogin.resx">
@@ -175,13 +175,13 @@
     <EmbeddedResource Include="frmTransactionLogs.resx">
       <DependentUpon>frmTransactionLogs.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmTransfer.resx">
+    <EmbeddedResource Include="FormUser\frmTransfer.resx">
       <DependentUpon>frmTransfer.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmUser.resx">
+    <EmbeddedResource Include="FormUser\frmUser.resx">
       <DependentUpon>frmUser.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmWithdraw.resx">
+    <EmbeddedResource Include="FormUser\frmWithdraw.resx">
       <DependentUpon>frmWithdraw.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
@@ -190,7 +190,7 @@
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmUserLogs.resx">
+    <EmbeddedResource Include="FormUser\frmUserLogs.resx">
       <DependentUpon>frmUserLogs.vb</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
@@ -213,46 +213,13 @@
     <None Include="Resources\atm-machine.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\logout.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\logout1.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\user %281%29.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\user %282%29.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\logout %281%29.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\money-transfer.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\multiple-users-silhouette.png" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Resources\account.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\credit-card.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\trust-central-bank-high-resolution-logo-transparent.png" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Resources\new_logo.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\transactionLOG.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\transactionLOG1.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\userTEST.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\userADD.png" />
