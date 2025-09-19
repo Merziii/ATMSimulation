@@ -19,7 +19,7 @@ Public Class frmAdmin
             .Show()
         End With
     End Sub
-
+    '---------------------------------------------------------------
     Private Sub btnManageUser_Click(sender As Object, e As EventArgs) Handles btnManageUser.Click
         Call Connect()
         LoadUsers()
@@ -60,6 +60,8 @@ Public Class frmAdmin
     End Sub
 
     Private Sub frmAdmin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Timer1.Start()
+
         If Not String.IsNullOrEmpty(AdminName) Then
             lblAdminName.Text = "To the Admin Control " & AdminName
         End If
@@ -108,6 +110,10 @@ Public Class frmAdmin
                 MessageBox.Show("Please select a user to update.")
                 Exit Sub
             End If
+            If txtPIN.Text.Length <> 4 Or Not IsNumeric(txtPIN.Text) Then
+                MessageBox.Show("PIN must be a 4-digit number.")
+                Exit Sub
+            End If
 
             Call Connect()
             sql = "UPDATE users SET name=@name, account_number=@acc, pin=@pin, attempts=@att, role=@role, status=@status WHERE user_id=@id"
@@ -139,17 +145,22 @@ Public Class frmAdmin
             txtAttempts.Text = item.SubItems(3).Text
             cboRole.Text = item.SubItems(4).Text
             cboStatus.Text = item.SubItems(5).Text
+            lblBalance.Text = item.SubItems(6).Text
         End If
     End Sub
 
 
     Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        Dim remainingBalance As Decimal = lblBalance.Text
         Try
             If txtUserID.Text = "" Then
                 MessageBox.Show("Please select a user to delete.")
                 Exit Sub
             End If
-
+            If lblBalance.Text <> "0.00" Then
+                MessageBox.Show("Cannot delete user with non-zero balance.")
+                Exit Sub
+            End If
             If MessageBox.Show("Are you sure you want to delete this user?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = DialogResult.Yes Then
                 Call Connect()
                 sql = "DELETE FROM users WHERE user_id=@id"
@@ -258,4 +269,10 @@ Public Class frmAdmin
             End If
         End If
     End Sub
+
+    Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
+        lblDateTime.Text = DateTime.Now.ToString("dddd, MMMM dd yyyy  hh:mm:ss tt")
+    End Sub
+
+
 End Class

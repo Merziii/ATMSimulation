@@ -44,8 +44,9 @@ Partial Class frmTransactionLogs
         Me.Panel1.Controls.Add(Me.ListView1)
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
+        Me.Panel1.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(975, 635)
+        Me.Panel1.Size = New System.Drawing.Size(808, 569)
         Me.Panel1.TabIndex = 0
         '
         'btnRefresh
@@ -55,11 +56,12 @@ Partial Class frmTransactionLogs
         Me.btnRefresh.FlatAppearance.BorderSize = 0
         Me.btnRefresh.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnRefresh.Font = New System.Drawing.Font("Century Gothic", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnRefresh.Font = New System.Drawing.Font("Century Gothic", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnRefresh.ForeColor = System.Drawing.Color.DarkRed
-        Me.btnRefresh.Location = New System.Drawing.Point(710, 526)
+        Me.btnRefresh.Location = New System.Drawing.Point(630, 487)
+        Me.btnRefresh.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.btnRefresh.Name = "btnRefresh"
-        Me.btnRefresh.Size = New System.Drawing.Size(177, 43)
+        Me.btnRefresh.Size = New System.Drawing.Size(133, 35)
         Me.btnRefresh.TabIndex = 76
         Me.btnRefresh.Text = "Refresh"
         Me.btnRefresh.UseVisualStyleBackColor = False
@@ -68,11 +70,13 @@ Partial Class frmTransactionLogs
         '
         Me.TransactionList.BackColor = System.Drawing.SystemColors.HighlightText
         Me.TransactionList.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader1, Me.ColumnHeader2, Me.ColumnHeader3, Me.ColumnHeader4, Me.ColumnHeader5})
+        Me.TransactionList.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.TransactionList.GridLines = True
         Me.TransactionList.HideSelection = False
-        Me.TransactionList.Location = New System.Drawing.Point(84, 56)
+        Me.TransactionList.Location = New System.Drawing.Point(31, 51)
+        Me.TransactionList.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.TransactionList.Name = "TransactionList"
-        Me.TransactionList.Size = New System.Drawing.Size(803, 422)
+        Me.TransactionList.Size = New System.Drawing.Size(732, 422)
         Me.TransactionList.TabIndex = 32
         Me.TransactionList.UseCompatibleStateImageBehavior = False
         Me.TransactionList.View = System.Windows.Forms.View.Details
@@ -105,28 +109,31 @@ Partial Class frmTransactionLogs
         'Panel4
         '
         Me.Panel4.BackColor = System.Drawing.Color.Red
-        Me.Panel4.Location = New System.Drawing.Point(0, 213)
+        Me.Panel4.Location = New System.Drawing.Point(0, 173)
+        Me.Panel4.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.Panel4.Name = "Panel4"
-        Me.Panel4.Size = New System.Drawing.Size(8, 50)
+        Me.Panel4.Size = New System.Drawing.Size(6, 41)
         Me.Panel4.TabIndex = 31
         '
         'ListView1
         '
         Me.ListView1.BackColor = System.Drawing.SystemColors.Menu
         Me.ListView1.HideSelection = False
-        Me.ListView1.Location = New System.Drawing.Point(19, 29)
+        Me.ListView1.Location = New System.Drawing.Point(14, 24)
+        Me.ListView1.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.ListView1.Name = "ListView1"
-        Me.ListView1.Size = New System.Drawing.Size(919, 583)
+        Me.ListView1.Size = New System.Drawing.Size(769, 517)
         Me.ListView1.TabIndex = 0
         Me.ListView1.UseCompatibleStateImageBehavior = False
         '
         'frmTransactionLogs
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(975, 635)
+        Me.ClientSize = New System.Drawing.Size(808, 569)
         Me.Controls.Add(Me.Panel1)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
+        Me.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.Name = "frmTransactionLogs"
         Me.Text = "frmTransactionLogs"
         Me.Panel1.ResumeLayout(False)

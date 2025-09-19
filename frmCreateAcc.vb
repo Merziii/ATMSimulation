@@ -18,6 +18,7 @@ Public Class frmCreateAcc
     Private Sub btnClear_Click(sender As Object, e As EventArgs) Handles btnClear.Click
         txtName.Clear()
         txtPIN.Clear()
+        txtBalance.Clear()
         txtConfirmPin.Clear()
         cboRole.SelectedIndex = -1
         GenerateAccountNumber()
@@ -98,6 +99,22 @@ Public Class frmCreateAcc
             Return False
         End If
 
+        Dim role As String = cboRole.SelectedItem.ToString()
+        If role = "Customer" Then
+            Dim balance As Double
+            If Not Double.TryParse(txtBalance.Text.Trim(), balance) Then
+                MessageBox.Show("Please enter a valid numeric balance for a Customer.", "Admin - Validation")
+            End If
+
+            If balance < 5000 Then
+                MessageBox.Show("Customer accounts require a minimum balance of 5,000 to be created.", "Admin - Validation")
+                Return False
+            Else
+                Return True
+            End If
+
+        End If
+
         Return True
     End Function
 
@@ -125,6 +142,9 @@ Public Class frmCreateAcc
     End Function
 
     Private Sub CreateAccount()
+
+
+
         Try
             Connect()
 
@@ -132,9 +152,9 @@ Public Class frmCreateAcc
                   txtName.Text + "', '" +
                   txtAccountNumber.Text + "', '" +
                   txtPIN.Text + "', " +
-                  "0, '" +
+                  "3, '" +
                   cboRole.SelectedItem.ToString() + "', " +
-                  "'Active', 0.00)"
+                  "'Active', '" + txtBalance.Text + "')"
 
             cmd = New MySqlCommand(sql, cn)
             Dim result As Integer = cmd.ExecuteNonQuery()
@@ -147,11 +167,11 @@ Public Class frmCreateAcc
                                "PIN: " + txtPIN.Text + vbCrLf +
                                "Role: " + cboRole.SelectedItem.ToString() + vbCrLf +
                                "Status: Active", "Admin - Success")
-                ClearForm()
+
             Else
                 MessageBox.Show("Failed to create account!", "Admin - Error")
             End If
-
+            ClearForm()
         Catch ex As Exception
             MessageBox.Show("Error creating account: " + ex.Message, "Admin - Database Error")
             cn.Close()
@@ -164,6 +184,7 @@ Public Class frmCreateAcc
         txtConfirmPin.Clear()
         cboRole.SelectedIndex = -1
         GenerateAccountNumber()
+        txtBalance.Clear()
         txtName.Focus()
     End Sub
 
@@ -184,4 +205,5 @@ Public Class frmCreateAcc
             e.Handled = True
         End If
     End Sub
+
 End Class
